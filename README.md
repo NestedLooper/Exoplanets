@@ -69,7 +69,7 @@ npm run lint    # ESLint
 
 ## Stack
 
-- **Next.js 15** (App Router) — Server Components for all data fetching
+- **Next.js 16** (App Router) — Server Components for all data fetching
 - **react-three-fiber** + **@react-three/drei** — Three.js in React
 - **Custom GLSL shaders** — one per planet type, procedurally generated
 - **NASA Exoplanet Archive TAP API** — `pscomppars` table (one best row per planet)
