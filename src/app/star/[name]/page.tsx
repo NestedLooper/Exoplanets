@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { fetchStar } from '@/lib/tap'
 import { PlanetScene } from '@/components/three/PlanetScene'
@@ -22,19 +23,20 @@ export default async function StarPage({ params }: Props) {
 
   return (
     <>
-    {/* Height = viewport minus nav bar (73px: py-4 + text + border ≈ 73px) */}
-    <div className="flex h-[calc(100vh-73px)] overflow-hidden rounded-2xl border border-slate-800">
-      {/* Left: 3D star viewer */}
-      <div className="relative flex-[3] bg-[#03030f]">
+    {/* A phone stacks the viewer over the details and the page scrolls; from lg up they sit side by side, as tall as the
+        window less the nav bar (73px: py-4 + text + border ≈ 73px). */}
+    <div className="flex flex-col overflow-hidden rounded-2xl border border-slate-800 lg:h-[calc(100dvh-73px)] lg:flex-row">
+      {/* The 3D star viewer */}
+      <div className="relative h-[45dvh] min-h-[280px] shrink-0 bg-[#03030f] lg:h-auto lg:flex-[3]">
         <PlanetScene hostSpecType={star.st_spectype} fill className="absolute inset-0">
           <Star specType={star.st_spectype} large />
         </PlanetScene>
       </div>
 
-      {/* Right: Star stats */}
-      <div className="flex flex-[2] flex-col gap-6 overflow-y-auto border-l border-slate-800 bg-slate-950 px-6 py-6">
+      {/* The star's details */}
+      <div className="flex flex-col gap-6 border-t border-slate-800 bg-slate-950 px-6 py-6 lg:flex-[2] lg:overflow-y-auto lg:border-l lg:border-t-0">
         <div>
-          <a href="/" className="text-xs text-slate-500 hover:text-slate-300">← Back</a>
+          <Link href="/" className="text-xs text-slate-500 hover:text-slate-300">← Back</Link>
           <h1 className="mt-1 text-2xl font-bold text-white">{star.hostname}</h1>
           <p className="mt-1 text-sm text-slate-400">
             {star.st_spectype ?? 'Unknown type'} star
@@ -69,12 +71,12 @@ export default async function StarPage({ params }: Props) {
         <div className="border-t border-slate-800 pt-4">
           <p className="mb-3 text-[9px] font-semibold uppercase tracking-widest text-blue-400">Location</p>
           <SkyWidget ra={star.ra} dec={star.dec} hostname={star.hostname} />
-          <a
+          <Link
             href={`/map?highlight=${encodeURIComponent(star.hostname)}`}
             className="mt-2 block text-xs text-blue-400 hover:underline"
           >
             View on star map →
-          </a>
+          </Link>
         </div>
       </div>
     </div>

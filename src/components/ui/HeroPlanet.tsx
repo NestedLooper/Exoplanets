@@ -21,16 +21,16 @@ export function HeroPlanet({ planet, randomPlanetName }: HeroPlanetProps) {
   const href = `/planet/${encodeURIComponent(planet.pl_name)}`
 
   return (
-    <div className="relative flex min-h-[420px] items-center overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
+    <div className="relative flex flex-col items-center overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 sm:min-h-[420px] sm:flex-row">
       {/* 3D planet — left half, full height */}
-      <div className="h-[420px] w-1/2 shrink-0">
+      <div className="h-[300px] w-full shrink-0 sm:h-[420px] sm:w-1/2">
         <PlanetScene hostSpecType={planet.st_spectype} fill className="h-full w-full">
           <Planet name={planet.pl_name} type={type} temp={planet.pl_eqt ?? 300} large />
         </PlanetScene>
       </div>
 
       {/* Info — right half */}
-      <div className="flex flex-col gap-4 px-10">
+      <div className="flex flex-col gap-4 px-6 pb-8 sm:px-10 sm:pb-0">
         <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">
           ✦ Planet of the Day
         </p>
@@ -42,7 +42,7 @@ export function HeroPlanet({ planet, randomPlanetName }: HeroPlanetProps) {
             : ''}
         </p>
 
-        <div className="flex gap-8 py-2">
+        <div className="flex flex-wrap gap-x-8 gap-y-3 py-2">
           {planet.pl_rade != null && (
             <div>
               <p className="text-xl font-semibold text-slate-200">{planet.pl_rade} R⊕</p>

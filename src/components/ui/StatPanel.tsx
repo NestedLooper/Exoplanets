@@ -24,7 +24,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export function StatPanel({ planet }: { planet: PlanetData }) {
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex flex-col lg:h-full">
       {/* Fixed header — lives outside the scroll container */}
       <div className="flex shrink-0 items-center justify-between border-b border-slate-800 px-6 py-4">
         <div>
@@ -39,7 +39,7 @@ export function StatPanel({ planet }: { planet: PlanetData }) {
       </div>
 
       {/* Scrollable body */}
-      <div className="flex flex-col gap-5 overflow-y-auto px-6 py-5">
+      <div className="flex flex-col gap-5 px-6 py-5 lg:overflow-y-auto">
       <Section title="Physical">
         <Row label="Radius"   value={planet.pl_rade != null ? `${planet.pl_rade} R⊕` : null} />
         <Row label="Mass"     value={planet.pl_bmasse != null ? `${planet.pl_bmasse} M⊕` : null} />

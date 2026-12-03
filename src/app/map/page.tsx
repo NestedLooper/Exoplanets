@@ -23,7 +23,7 @@ export default async function MapPage({ searchParams }: Props) {
           Drag to rotate · Scroll to zoom · Click any star to explore.
         </p>
       </div>
-      <div className="h-[calc(100vh-180px)] overflow-hidden rounded-2xl border border-slate-800 bg-[#03030f]">
+      <div className="h-[calc(100dvh-180px)] overflow-hidden rounded-2xl border border-slate-800 bg-[#03030f]">
         <StarMap stars={stars} highlight={sp.highlight} />
       </div>
     </div>

@@ -23,10 +23,11 @@ export default async function PlanetPage({ params }: Props) {
 
   return (
     <>
-    {/* Height = viewport minus nav bar (73px: py-4 + text + border ≈ 73px) */}
-    <div className="flex h-[calc(100vh-73px)] overflow-hidden rounded-2xl border border-slate-800">
-      {/* Left: 3D viewer — 60% width, fills height */}
-      <div className="relative flex-[3] bg-[#03030f]">
+    {/* A phone stacks the viewer over the stats and the page scrolls; from lg up they sit side by side, as tall as the
+        window less the nav bar (73px: py-4 + text + border ≈ 73px). */}
+    <div className="flex flex-col overflow-hidden rounded-2xl border border-slate-800 lg:h-[calc(100dvh-73px)] lg:flex-row">
+      {/* The 3D viewer: 45% of the window's height on a phone, 60% of the width on a desktop */}
+      <div className="relative h-[45dvh] min-h-[280px] shrink-0 bg-[#03030f] lg:h-auto lg:flex-[3]">
         <PlanetScene hostSpecType={planet.st_spectype} fill className="absolute inset-0">
           <Planet
             name={planet.pl_name}
@@ -37,8 +38,8 @@ export default async function PlanetPage({ params }: Props) {
         </PlanetScene>
       </div>
 
-      {/* Right: Stats panel — 40% width, flex column so header never scrolls */}
-      <div className="flex flex-[2] flex-col overflow-hidden border-l border-slate-800 bg-slate-950">
+      {/* The stats: below the viewer on a phone; 40% width, header fixed, body scrolling, on a desktop */}
+      <div className="flex flex-col border-t border-slate-800 bg-slate-950 lg:flex-[2] lg:overflow-hidden lg:border-l lg:border-t-0">
         <StatPanel planet={planet} />
       </div>
     </div>
